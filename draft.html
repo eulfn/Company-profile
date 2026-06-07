@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draft Document & Task Manager - Sanata System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .screenshot-card {
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Lightbox Modal Styles */
+        .screenshot-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 5px;
+            background: #f4f4f4;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .screenshot-card img:hover {
+            opacity: 0.8;
+        }
+        .screenshot-card p {
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: 500;
+        }
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            padding-top: 30px; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 95%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2001;
+        }
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html#company">Company</a></li>
+            <li><a href="index.html#learning">Learning</a></li>
+            <li><a href="index.html#project">Project</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <section class="about-section" style="padding-top: 150px; min-height: 100vh;">
+        <a href="index.html" class="back-link">&larr; Kembali ke Beranda</a>
+        <h2 style="text-align: left; margin-top: 20px;">Draft Project:<br><span class="highlight">Document & Task Manager</span></h2>
+        
+        <p style="color: #666; font-size: 1.1rem; max-width: 800px; margin-bottom: 40px;">
+            Melakukan perencanaan (planning) dan penyusunan draf awal untuk modul Document & Task Management yang akan digunakan untuk pengelolaan arsip secara digital.
+        </p>
+
+        <h3>Galeri Screenshot</h3>
+        
+        <!-- Screenshot Grid -->
+        <div class="screenshot-grid">
+            
+            <div class="screenshot-card">
+                <img src="assets/DB-Schema.jpeg" alt="Screenshot 2">
+                <p>Database Design (Schema)</p>
+            </div>
+            
+            <div class="screenshot-card">
+                <img src="assets/Antarmuka-Draft.jpeg" alt="Screenshot 3">
+                <p>Draft Antarmuka</p>
+            </div>
+            
+            <div class="screenshot-card">
+                <img src="assets/flowchart_draft.png" alt="Screenshot 4">
+                <p>Alur Sistem Dokumen</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- The Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <footer>
+        <p>Sekian, Terimakasih</p>
+    </footer>
+
+    <script>
+        // Get the modal
+        var modal = document.getElementById("imageModal");
+
+        // Get the image and insert it inside the modal
+        var modalImg = document.getElementById("img01");
+        
+        // Select all images inside screenshot cards
+        var images = document.querySelectorAll(".screenshot-card img");
+        images.forEach(function(img) {
+            img.onclick = function(){
+                modal.style.display = "block";
+                modalImg.src = this.src;
+            }
+        });
+
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function() { 
+            modal.style.display = "none";
+        }
+        
+        // Close modal when clicking outside the image
+        modal.onclick = function(e) {
+            if(e.target !== modalImg) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

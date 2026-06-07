@@ -1,0 +1,244 @@
+/* Base styles - Very Simple */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ebf0fc; /* Light blue background from the screenshot */
+    color: #333;
+    line-height: 1.6;
+}
+
+.highlight {
+    color: #333;
+    background-color: #c4d7fa; /* Light blue text background highlight */
+    padding: 0 15px;
+    display: inline-block;
+    border-radius: 50px;
+}
+
+/* Navbar - Floating and Pinned */
+.navbar {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px 40px;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: #0055ff; /* Vibrant blue accent */
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    color: #222;
+}
+
+/* Hero Section */
+.hero {
+    padding: 100px 20px;
+    text-align: center;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero .subtitle {
+    color: #666;
+}
+
+/* Sections */
+section {
+    padding: 60px 5%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Tabs */
+.about-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.tab-container {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    font-family: inherit;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-link.active {
+    color: #0055ff; /* Vibrant blue accent */
+    border-bottom: 2px solid #0055ff;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-grid {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.tab-image {
+    flex: 1;
+}
+
+.tab-image img {
+    width: 100%;
+    height: auto;
+    margin-top: -30px;
+}
+
+.tab-text {
+    flex: 1;
+}
+
+.tab-text h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Learning Section */
+.learning-section h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    text-align: center;
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #ebf0fc; /* Light blue */
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-circle svg {
+    width: 24px;
+    height: 24px;
+    stroke: #0055ff;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature-card h4 {
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Projects */
+.project-section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.project-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.tags {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.tags span {
+    font-size: 0.8rem;
+    background: #eee;
+    padding: 3px 8px;
+    color: #555;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tab-grid { flex-direction: column; }
+    .navbar ul { flex-wrap: wrap; }
+}
